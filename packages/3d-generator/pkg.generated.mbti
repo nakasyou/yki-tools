@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "nakasyou/3d-generator"
+
+// Values
+pub fn generate_medal(String, mode? : String, orientation? : String, mirror? : Bool) -> Json raise GeneratorError
+
+pub fn request(Json) -> Json raise GeneratorError
+
+// Errors
+pub suberror GeneratorError {
+  GeneratorError(String)
+}
+
+// Types and methods
+
+// Type aliases
+
+// Traits

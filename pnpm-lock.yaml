@@ -196,12 +196,12 @@ importers:
       '@nakasyou/yki-core':
         specifier: workspace:*
         version: link:../../packages/yki-core
-      '@nakasyou/yki-sdk':
-        specifier: workspace:*
-        version: link:../../packages/yki-sdk
       ripple:
         specifier: 0.4.7
         version: 0.4.7(typescript@5.9.3)
+      yki-tools:
+        specifier: workspace:*
+        version: link:../../packages/yki-sdk
     devDependencies:
       '@ripple-ts/vite-plugin':
         specifier: 0.4.7
@@ -221,6 +221,8 @@ importers:
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
+
+  packages/3d-generator: {}
 
   packages/yki-core: {}
 

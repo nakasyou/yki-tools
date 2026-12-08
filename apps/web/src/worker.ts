@@ -1,8 +1,8 @@
 /// <reference lib="webworker" />
 import { createCore, fromHex, toHex } from '@nakasyou/yki-core'
 import type { Config } from '@nakasyou/yki-core'
-import { createYkiSDK, filesLoader } from '@nakasyou/yki-sdk'
-import type { YkiSDK } from '@nakasyou/yki-sdk'
+import { createYkiSDK, filesLoader } from 'yki-tools'
+import type { YkiSDK } from 'yki-tools'
 const assets = new URL(`${import.meta.env.BASE_URL}engine/`, self.location.origin)
 const wasm = fetch(new URL('yki-core.wasm', assets)).then(async (response) => {
   if (!response.ok) throw new Error('YKI エンジンを読み込めません。アセットをビルドしてください。')

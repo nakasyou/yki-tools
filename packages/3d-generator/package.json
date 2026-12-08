@@ -1,0 +1,25 @@
+{
+  "name": "@nakasyou/3d-generator",
+  "version": "0.1.0",
+  "private": true,
+  "files": [
+    "js",
+    "dist",
+    "generate_medal.mjs",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./js/index.d.mts",
+      "import": "./js/index.mjs"
+    },
+    "./wasm": "./dist/3d-generator.wasm"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "moon check --target wasm && node --check js/index.mjs && node --check generate_medal.mjs",
+    "test": "moon test --target wasm && node --test tests/medal.test.mjs",
+    "medal": "node generate_medal.mjs"
+  }
+}

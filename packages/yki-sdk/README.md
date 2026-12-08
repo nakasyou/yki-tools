@@ -1,17 +1,17 @@
-# @nakasyou/yki-sdk
+# yki-tools
 
 Promise-based TypeScript SDK for Yo-kai Watch YKI editing and browser audio conversion. The package bundles the portable MoonBit core JavaScript and types, its WASM codec, and the single-threaded FFmpeg browser assets. It has no runtime dependency on the private `@nakasyou/yki-core` workspace package.
 
 ## Installation
 
 ```sh
-pnpm add @nakasyou/yki-sdk
+pnpm add yki-tools
 ```
 
-Bundle the SDK with Vite or another browser bundler that supports `@ffmpeg/ffmpeg` workers. Copy the files in `node_modules/@nakasyou/yki-sdk/dist/browser/` to your application's static asset directory (for example `/assets/yki/`). This directory contains `yki-core.wasm`, `ffmpeg-core.js`, and `ffmpeg-core.wasm`. The WASM is also exported as `@nakasyou/yki-sdk/wasm`; browser assets are exported under `@nakasyou/yki-sdk/browser/*`.
+Bundle the SDK with Vite or another browser bundler that supports `@ffmpeg/ffmpeg` workers. Copy the files in `node_modules/yki-tools/dist/browser/` to your application's static asset directory (for example `/assets/yki/`). This directory contains `yki-core.wasm`, `ffmpeg-core.js`, and `ffmpeg-core.wasm`. The WASM is also exported as `yki-tools/wasm`; browser assets are exported under `yki-tools/browser/*`.
 
 ```ts
-import { createYkiSDK, filesLoader } from '@nakasyou/yki-sdk'
+import { createYkiSDK, filesLoader } from 'yki-tools'
 
 const assets = new URL('/assets/yki/', location.href)
 const sdk = await createYkiSDK({
@@ -59,7 +59,8 @@ From `packages/yki-sdk`, `pnpm exec vp pack` bundles all three entry points and 
 
 ```sh
 cd packages/yki-sdk
-npm login
+pnpm login --registry=https://registry.npmjs.org
+pnpm whoami --registry=https://registry.npmjs.org
 pnpm publish --access public
 ```
 
@@ -67,7 +68,7 @@ Inspect the archive with `npm pack --dry-run`. Unit tests cover async replay, sh
 
 ## GitHub Actions releases
 
-The `Publish yki-sdk` action in `.github/workflows/publish.yml` runs only through manual dispatch. Choose `patch`, `minor`, or `major`. It checks out the default branch, reads the current npm `latest` version, increments it, synchronizes the pnpm lockfile, builds and validates the SDK, and checks npm/tag collisions. It prepares a commit and annotated `v<version>` tag, publishes through `npm publish` with OIDC, then pushes the commit/tag and creates a GitHub Release. Concurrent releases are serialized. A failed npm publish does not push the release commit or tag.
+The `Publish yki-tools` action in `.github/workflows/publish.yml` runs only through manual dispatch. Choose `patch`, `minor`, or `major`. It checks out the default branch, reads the current npm `latest` version, increments it, synchronizes the pnpm lockfile, builds and validates the SDK, and checks npm/tag collisions. It prepares a commit and annotated `v<version>` tag, publishes through `npm publish` with OIDC, then pushes the commit/tag and creates a GitHub Release. Concurrent releases are serialized. A failed npm publish does not push the release commit or tag.
 
 The package must already have an initial published version; a missing package or failed registry lookup stops the action. For the first release, publish locally with the command above, then configure the package's npm **Trusted Publisher** settings:
 

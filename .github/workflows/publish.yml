@@ -1,4 +1,4 @@
-name: Publish yki-sdk
+name: Publish yki-tools
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: publish-yki-sdk
+  group: publish-yki-tools
   cancel-in-progress: false
 
 jobs:
@@ -67,8 +67,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add packages/yki-sdk/package.json pnpm-lock.yaml
-          git commit -m "Release yki-sdk $VERSION"
-          git tag -a "$TAG" -m "yki-sdk $VERSION"
+          git commit -m "Release yki-tools $VERSION"
+          git tag -a "$TAG" -m "yki-tools $VERSION"
       - name: Publish with npm OIDC
         working-directory: packages/yki-sdk
         run: npm publish --access public

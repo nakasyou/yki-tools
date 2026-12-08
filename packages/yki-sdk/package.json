@@ -1,6 +1,6 @@
 {
-  "name": "@nakasyou/yki-sdk",
-  "version": "0.1.0",
+  "name": "yki-tools",
+  "version": "0.1.1",
   "description": "Promise-based SDK for Yo-kai Watch YKI editing and browser audio conversion",
   "repository": {
     "type": "git",

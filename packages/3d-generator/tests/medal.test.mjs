@@ -5,14 +5,26 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { createCore } from '../js/index.mjs'
+import { createGenerator } from '../js/index.mjs'
 
-const core = await createCore(readFileSync(new URL('../dist/yki-core.wasm', import.meta.url)))
+const core = await createGenerator(
+  readFileSync(new URL('../dist/3d-generator.wasm', import.meta.url)),
+)
 const template = readFileSync(
-  new URL('../../3d-generator/templates/classical-yo-kai-medal.scad', import.meta.url),
+  new URL('../templates/classical-yo-kai-medal.scad', import.meta.url),
   'utf8',
 )
-const cli = fileURLToPath(new URL('../../3d-generator/generate_medal.mjs', import.meta.url))
+const cli = fileURLToPath(new URL('../generate_medal.mjs', import.meta.url))
+
+test('standalone WASM has no host imports or YKI API', async () => {
+  const module = await WebAssembly.compile(
+    readFileSync(new URL('../dist/3d-generator.wasm', import.meta.url)),
+  )
+  assert.deepEqual(WebAssembly.Module.imports(module), [])
+  const isolated = await createGenerator(module)
+  assert.equal(isolated.generateMedal('0'.repeat(16)).mode, 'normal')
+  assert.throws(() => isolated.request({ op: 'schema' }), /unknown operation/)
+})
 
 test('all modes and orientations preserve the complete original model', () => {
   for (const mode of ['normal', 'classic', 'lite']) {

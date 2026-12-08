@@ -1,4 +1,4 @@
-import { createYkiSDK, filesLoader } from '@nakasyou/yki-sdk'
+import { createYkiSDK, filesLoader } from 'yki-tools'
 
 /** Call from a browser application bundled with Vite/Webpack/etc.
  * Serve npm run prepare:browser's output from assetsURL.

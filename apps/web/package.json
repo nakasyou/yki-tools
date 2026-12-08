@@ -16,8 +16,8 @@
   },
   "dependencies": {
     "@nakasyou/yki-core": "workspace:*",
-    "@nakasyou/yki-sdk": "workspace:*",
-    "ripple": "0.4.7"
+    "ripple": "0.4.7",
+    "yki-tools": "workspace:*"
   },
   "devDependencies": {
     "@ripple-ts/vite-plugin": "0.4.7",

@@ -60,10 +60,10 @@ The shells pin their Nixpkgs input in `flake.lock`. They configure uv to use the
 
 ## 3D Generation
 
-Medal generation runs in MoonBit/WASM with a Node.js host. Build the core first; STL output also requires OpenSCAD.
+Medal generation runs in MoonBit/WASM with a Node.js host. Build the generator first; STL output also requires OpenSCAD.
 
 ```sh
-pnpm --dir packages/yki-core run build
+pnpm --dir packages/3d-generator run build
 pnpm medal 1001 0100 1110 1010 -o outputs/3d/medal.scad
 ```
 

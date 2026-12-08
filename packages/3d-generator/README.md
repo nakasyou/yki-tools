@@ -1,11 +1,11 @@
 # Generate Yo-kai Medals from Bit Patterns
 
-Generate OpenSCAD models with the MoonBit/WASM core. Node.js handles file output and invokes OpenSCAD for STL conversion.
+Generate OpenSCAD models with the standalone MoonBit/WASM generator. Node.js handles file output and invokes OpenSCAD for STL conversion.
 
-Build the core once before generating a medal:
+Build the generator once before generating a medal:
 
 ```bash
-pnpm --dir packages/yki-core run build
+pnpm --dir packages/3d-generator run build
 ```
 
 ```bash
@@ -84,6 +84,8 @@ The earlier English model at `third_party/models/YokaiWatchMedal.scad` is retain
 
 ## MoonBit API
 
-`core.generateMedal(bits, { mode, orientation, mirror })` returns `{ source, rows, mode, filename }` without filesystem or process capabilities. The same API runs in Node and browsers. The OpenSCAD template is embedded in WASM at build time by `packages/yki-core/scripts/medal-template.mjs`; edit the attributed template and rebuild to update the geometry.
+`generator.generateMedal(bits, { mode, orientation, mirror })` returns `{ source, rows, mode, filename }` without filesystem or process capabilities. The same API runs in Node and browsers. The OpenSCAD template is embedded in WASM at build time by `packages/3d-generator/scripts/medal-template.mjs`; edit the attributed template and rebuild to update the geometry.
 
 The separate `portrait_relief/` image/depth experiments still use Python and their existing dependencies.
+
+This directory is an independent MoonBit module (`moon.mod`) and JavaScript package (`@nakasyou/3d-generator`). Its WASM has no host imports and no dependency on yki-core. Create an instance with `createGenerator(wasm)` from this package.
